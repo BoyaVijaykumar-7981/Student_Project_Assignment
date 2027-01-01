@@ -1,0 +1,46 @@
+<h2>
+    Student List
+    <a href="/students/addstudent">
+        <i class="fa fa-user-plus interactivehover"></i>
+    </a>
+</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Average</th>
+            <th>Edit</th>
+            <th>Add Project</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let student of students">
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.average }}</td>
+            <td class="interactivehover">
+                <a href="/students/updatestudent/{{ student.id }}">
+                    <i class="fa fa-edit interactivehover"></i>
+                </a>
+            </td>
+            <td class="interactivehover">
+                <a href="/students/{{student.id}}/projects">
+                    <i class="fa fa-folder"></i>
+                </a>
+            </td>
+            <td class="interactivehover" (click)="deleteStudent(student.id)">
+                <i class="fa fa-trash"></i>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<form (ngSubmit)="updateMaxProjectPerStudent()" class="space-x-4">
+    <label for="maxProjectPerStudent" class="inline-block">
+        Max projects per student {{maxProjectsPerStudent}}
+    </label>
+    <input type="number" min="2" step="1" name="maxProjectsPerStudent" [(ngModel)]="tempNumber" class="inline-block">
+    <button type="submit" class="inline-block">Submit</button>
+</form>
